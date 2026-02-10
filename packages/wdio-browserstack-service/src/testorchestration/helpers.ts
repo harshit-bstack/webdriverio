@@ -330,7 +330,7 @@ export function getGitMetadataForAISelection(folders: string[] = []): any[] {
             if (baseBranch) {
                 try {
                     // Get changed files between base branch and current branch
-                    const changedFilesOutput = execSync(`git diff --name-only ${baseBranch}..${currentBranch}`).toString().trim()
+                    const changedFilesOutput = execSync(`git diff --name-only ${baseBranch}...${currentBranch}`).toString().trim()
                     log.debug(`Changed files between ${baseBranch} and ${currentBranch}: ${changedFilesOutput}`)
                     result.filesChanged = changedFilesOutput.split('\n').filter(f => f.trim())
 
