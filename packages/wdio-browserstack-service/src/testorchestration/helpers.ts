@@ -272,7 +272,7 @@ export function getGitMetadataForAISelection(folders: string[] | null = []): Git
                 try {
                     // Get changed files between base branch and current branch
                     // Using spawnSync with array arguments to prevent command injection
-                    const changedFilesOutput = safeGitCommand(['diff', '--name-only', `${baseBranch}..${currentBranch}`])
+                    const changedFilesOutput = safeGitCommand(['diff', '--name-only', `${baseBranch}...${currentBranch}`])
                     log.debug(`Changed files between ${baseBranch} and ${currentBranch}: ${changedFilesOutput}`)
                     result.filesChanged = changedFilesOutput.split('\n').filter(f => f.trim())
 
